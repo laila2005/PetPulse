@@ -5,7 +5,7 @@ const pool = new pg.Pool({
     password: process.env.PGPASSWORD,
     host: 'localhost',
     port: 5432,
-    database: 'petpulse_db'
+    database: 'petpluse_db'
 });
 
 async function main() {
