@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "postinstall": "cd petpulse-web && npm install",
-    "build": "cd petpulse-web && npm run build && cd .. && node tools/copy-docs.js"
+    "build": "cd petpulse-web && npm run build && cd .. && node tools/copy-docs.js",
+    "maintenance": "node tools/maintenance.js",
+    "maintenance:on": "node tools/maintenance.js on",
+    "maintenance:off": "node tools/maintenance.js off"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.16",
