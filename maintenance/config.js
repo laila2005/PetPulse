@@ -11,7 +11,7 @@
  * down, when it came back, and who did it.
  */
 export const MAINTENANCE = {
-  enabled: true,
+  enabled: false,
 
   // Shown under the headline. Keep it short and honest; an empty string just
   // omits the line rather than leaving a gap.
