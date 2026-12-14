@@ -360,3 +360,9 @@ It demonstrates a thorough mastery of modern Software Engineering (SDLC) methodo
 - fatma mohamed ibrahim (230106003)
 - Sara Salah Hassan (230105798)
 - Mahmoud Ebrahim (230101269)
+
+---
+
+## Ownership
+
+PetPluse is owned and developed by **Laila Mohamed Fikry, LM Smart Solutions**. All rights reserved; see [LICENSE](LICENSE). Copying the platform, or launching a company or competition entry based on it, requires the owner's written permission.

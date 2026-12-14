@@ -68,7 +68,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="max-w-7xl mx-auto border-t border-slate-800 mt-12 pt-8 text-center text-sm">
-          © {new Date().getFullYear()} PetPluse. All rights reserved. Made with ❤️ for pets everywhere.
+          © {new Date().getFullYear()} PetPluse, owned and developed by Laila Mohamed Fikry, LM Smart Solutions. All rights reserved. Made with ❤️ for pets everywhere.
         </div>
       </footer>
       <RestrictedAccessModal 
