@@ -8,7 +8,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     try {
         const sqlQuery = `
-            SELECT h.*, u.first_name, u.last_name, u.profile_pic_url as avatar, u.email,
+            SELECT h.*, u.first_name, u.last_name, u.profile_pic_url as avatar,
                    (SELECT COALESCE(AVG(rating), 0) FROM host_reviews hr WHERE hr.host_id = h.user_id) as average_rating,
                    (SELECT COUNT(*) FROM host_reviews hr WHERE hr.host_id = h.user_id) as review_count
             FROM host_profiles h
@@ -78,10 +78,39 @@ router.post('/profile', authMiddleware, async (req, res) => {
 router.post('/:hostId/book', authMiddleware, async (req, res) => {
     try {
         const { hostId } = req.params;
-        const { pet_id, start_date, end_date, total_price } = req.body;
+        const { pet_id, start_date, end_date } = req.body;
         
         if (hostId === req.user.id) {
             return res.status(400).json({ error: 'You cannot book yourself' });
+        }
+
+        // The pet must belong to the caller
+        const ownPet = await query('SELECT id FROM pets WHERE id = $1 AND owner_id = $2', [pet_id, req.user.id]);
+        if (ownPet.rows.length === 0) {
+            return res.status(403).json({ error: 'You can only book hosting for your own pets' });
+        }
+
+        // The price is computed on the server from the host's rates, never taken from the client
+        const start = new Date(start_date);
+        const end = new Date(end_date);
+        if (isNaN(start.getTime()) || isNaN(end.getTime()) || end <= start) {
+            return res.status(400).json({ error: 'Invalid booking dates' });
+        }
+        const hostRes = await query(
+            'SELECT hourly_rate, daily_rate FROM host_profiles WHERE user_id = $1 AND is_available = true',
+            [hostId]
+        );
+        if (hostRes.rows.length === 0) {
+            return res.status(404).json({ error: 'Host not found or not available' });
+        }
+        const { hourly_rate, daily_rate } = hostRes.rows[0];
+        const hours = (end - start) / 36e5;
+        let total_price = 0;
+        if (hours >= 24 && daily_rate) total_price = Math.ceil(hours / 24) * parseFloat(daily_rate);
+        else if (hourly_rate) total_price = Math.ceil(hours) * parseFloat(hourly_rate);
+        else if (daily_rate) total_price = parseFloat(daily_rate);
+        if (!(total_price > 0)) {
+            return res.status(400).json({ error: 'This host has not set a price' });
         }
 
         const sqlQuery = `
@@ -93,7 +122,7 @@ router.post('/:hostId/book', authMiddleware, async (req, res) => {
 
         // Create notification for the host
         try {
-            const petRes = await query('SELECT name FROM pets WHERE id = $1', [pet_id]);
+            const petRes = await query('SELECT name FROM pets WHERE id = $1 AND owner_id = $2', [pet_id, req.user.id]);
             const petName = petRes.rows[0]?.name || 'a pet';
             const guestName = `${req.user.first_name || 'A user'} ${req.user.last_name || ''}`.trim();
             
