@@ -5,6 +5,7 @@
 <h1 align="center">🐾 PetPluse </h1>
 
 <div align="center">
+  <a href="https://github.com/laila2005/PetPulse/actions/workflows/ci.yml"><img src="https://github.com/laila2005/PetPulse/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/version-2.0.0-blue.svg?cacheSeconds=2592000" alt="Version 2.0.0" />
   <img src="https://img.shields.io/badge/react-18.2.0-61dafb.svg?logo=react" alt="React 18.2.0" />
   <img src="https://img.shields.io/badge/node.js-v18%2B-green.svg?logo=nodedotjs" alt="Node.js v18+" />
