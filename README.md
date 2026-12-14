@@ -6,7 +6,6 @@
 
 <div align="center">
   <img src="https://img.shields.io/badge/version-2.0.0-blue.svg?cacheSeconds=2592000" alt="Version 2.0.0" />
-  <img src="https://img.shields.io/badge/build-passing-brightgreen.svg" alt="Build Passing" />
   <img src="https://img.shields.io/badge/react-18.2.0-61dafb.svg?logo=react" alt="React 18.2.0" />
   <img src="https://img.shields.io/badge/node.js-v18%2B-green.svg?logo=nodedotjs" alt="Node.js v18+" />
   <img src="https://img.shields.io/badge/PostgreSQL-v14%2B-336791.svg?logo=postgresql" alt="PostgreSQL v14+" />
@@ -17,6 +16,8 @@
   <em>A Full-Stack Modern Web Application built for our Graduation Project</em><br><br>
   🎥 <strong><a href="https://youtu.be/Z-4jVZxJzIo" target="_blank">Watch the Demo Video</a></strong>
 </p>
+
+<p align="center"><img src="docs/screenshots/home.png" alt="PetPluse home page" width="100%"></p>
 
 ---
 
