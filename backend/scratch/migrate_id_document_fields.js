@@ -1,7 +1,12 @@
 import pkg from 'pg';
 const { Pool } = pkg;
 
-const connectionString = process.env.DATABASE_URL || "postgresql://postgres:REDACTED@localhost:5432/postgres";
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  console.error('Set DATABASE_URL before running this script.');
+  process.exit(1);
+}
 
 const pool = new Pool({
   connectionString,
