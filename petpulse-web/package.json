@@ -13,17 +13,17 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "axios": "^1.16.1",
+    "axios": "^1.23.0",
     "canvas-confetti": "^1.9.4",
-    "dompurify": "^3.4.12",
+    "dompurify": "^3.5.2",
     "html2canvas": "^1.4.1",
     "leaflet": "^1.9.4",
-    "lucide-react": "^1.16.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-hot-toast": "^2.6.0",
     "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.15.1",
+    "react-router-dom": "^7.18.8",
     "recharts": "^3.8.1",
     "socket.io-client": "^4.8.3"
   },
@@ -31,12 +31,12 @@
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "cypress": "^15.15.0",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.6.0",
-    "vite": "^8.0.12"
+    "globals": "^17.15.1",
+    "vite": "^8.4.6"
   }
 }
